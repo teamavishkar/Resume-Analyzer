@@ -1,0 +1,11 @@
+.vercel
+.venv
+__pycache__
+*.pyc
+*.log
+cloudflared.exe
+Resume_Analyzer_Share_Pack
+Resume_Analyzer_Share_Pack.zip
+RUN_RESUME_ANALYZER.bat
+README_FOR_FRIEND.txt
+uploads

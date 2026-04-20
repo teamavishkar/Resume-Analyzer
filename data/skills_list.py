@@ -1,0 +1,28 @@
+"""Predefined skills used for simple keyword-based extraction."""
+
+SKILLS = [
+    "python",
+    "java",
+    "c++",
+    "c#",
+    "sql",
+    "html",
+    "css",
+    "javascript",
+    "react",
+    "node.js",
+    "flask",
+    "django",
+    "rest api",
+    "machine learning",
+    "data analysis",
+    "pandas",
+    "statistics",
+    "nlp",
+    "excel",
+    "git",
+    "docker",
+    "kubernetes",
+    "aws",
+    "linux",
+]

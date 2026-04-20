@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Analyzer</title>
+    <link rel="stylesheet" href="{{ asset_url('css/style.css') }}">
+</head>
+<body>
+    <div class="noise-layer"></div>
+    <div class="page-glow page-glow-left"></div>
+    <div class="page-glow page-glow-top"></div>
+    <div class="page-glow page-glow-right"></div>
+    <main class="page-shell">
+        <header class="topbar">
+            <div class="brand-mark">
+                <span class="brand-orb"></span>
+                <span>Resume Analyzer</span>
+            </div>
+            <div class="topbar-badge">AI ATS Screening</div>
+        </header>
+
+        <section class="hero">
+            <div class="hero-copy">
+                <p class="eyebrow">Resume Analyzer</p>
+                <h1>Analyze resumes with a premium AI-style screening experience.</h1>
+                <p class="hero-text">
+                    Upload a PDF, choose a target role, and get an ATS-style breakdown with
+                    score, matched skills, missing skills, and improvement suggestions.
+                </p>
+                <div class="hero-feature-row">
+                    <span class="hero-chip">PDF Resume Parsing</span>
+                    <span class="hero-chip">Role Match Scoring</span>
+                    <span class="hero-chip">Skill Gap Insights</span>
+                </div>
+            </div>
+            <div class="hero-card">
+                <div class="hero-card-top">
+                    <p>AI Resume Scanner</p>
+                    <span class="hero-card-pill">Live Analysis</span>
+                </div>
+                <div class="analysis-machine">
+                    <div class="scanner-tower">
+                        <div class="scanner-panel">
+                            <div class="scanner-title">Resume Grader</div>
+                            <div class="meter">
+                                <div class="meter-arc"></div>
+                                <div class="meter-needle"></div>
+                                <div class="meter-center"></div>
+                            </div>
+                            <div class="signal-panel">
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                            </div>
+                            <div class="indicator-row">
+                                <span class="indicator indicator-active"></span>
+                                <span class="indicator"></span>
+                                <span class="indicator"></span>
+                                <span class="indicator"></span>
+                            </div>
+                            <div class="feed-slot">
+                                <span></span>
+                            </div>
+                        </div>
+                        <div class="tower-arm"></div>
+                    </div>
+
+                    <div class="machine-stage">
+                        <div class="resume-stage">
+                            <div class="resume-sheet">
+                                <div class="resume-head">
+                                    <h3>Taylor Foster</h3>
+                                    <p>AI Product Engineer</p>
+                                </div>
+                                <div class="resume-grid">
+                                    <div class="resume-block">
+                                        <span>Summary</span>
+                                        <div class="resume-lines">
+                                            <i></i><i></i><i></i>
+                                        </div>
+                                    </div>
+                                    <div class="resume-block">
+                                        <span>Skills</span>
+                                        <div class="resume-tags">
+                                            <b>Python</b>
+                                            <b>SQL</b>
+                                            <b>NLP</b>
+                                        </div>
+                                    </div>
+                                    <div class="resume-block resume-block-wide">
+                                        <span>Experience</span>
+                                        <div class="resume-lines">
+                                            <i></i><i></i><i></i><i></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="scan-line"></div>
+                                <div class="scan-glow"></div>
+                            </div>
+                        </div>
+
+                        <div class="analysis-display">
+                            <div class="analysis-screen">
+                                <p class="analysis-status">Analyzing Resume...</p>
+                                <div class="analysis-bars">
+                                    <span></span>
+                                    <span></span>
+                                    <span></span>
+                                </div>
+                                <div class="analysis-warning">
+                                    <strong>Improve impact</strong>
+                                    <p>Your resume needs more measurable achievements and clearer project outcomes.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-note">
+                    <span>ATS-style score</span>
+                    <strong>Skills, structure, projects, and role fit</strong>
+                </div>
+            </div>
+        </section>
+
+        <section class="workspace">
+            <form id="resumeForm" class="upload-card">
+                <div class="card-heading">
+                    <div>
+                        <p class="mini-label">Upload Panel</p>
+                        <h2>Analyze Resume</h2>
+                    </div>
+                    <span class="card-dot"></span>
+                </div>
+                <p class="card-copy">
+                    Choose a PDF resume and target role to generate a quick recruiter-style analysis.
+                </p>
+
+                <div class="field-group">
+                    <label for="resume" class="field-label">Resume PDF</label>
+                    <input id="resume" name="resume" type="file" accept=".pdf" required>
+                </div>
+
+                <div class="field-group">
+                    <label for="job_role" class="field-label">Job Role</label>
+                    <select id="job_role" name="job_role" required>
+                        <option value="" selected disabled>Select a job role</option>
+                        <option value="Software Engineer">Software Engineer</option>
+                        <option value="Python Developer">Python Developer</option>
+                        <option value="Data Scientist">Data Scientist</option>
+                        <option value="Web Developer">Web Developer</option>
+                        <option value="Frontend Developer">Frontend Developer</option>
+                        <option value="Backend Developer">Backend Developer</option>
+                        <option value="AI Engineer">AI Engineer</option>
+                        <option value="Machine Learning Engineer">Machine Learning Engineer</option>
+                        <option value="Full Stack Developer">Full Stack Developer</option>
+                        <option value="DevOps Engineer">DevOps Engineer</option>
+                    </select>
+                </div>
+
+                <button id="submitButton" class="analyze-button" type="submit">
+                    <span>Analyze Resume</span>
+                </button>
+                <p id="statusMessage" class="status-message" aria-live="polite"></p>
+            </form>
+
+            <section id="resultCard" class="result-card hidden">
+                <div class="result-header">
+                    <div>
+                        <p class="result-label">Analysis Result</p>
+                        <h2 id="resultRole">Job Role</h2>
+                        <p class="result-subtitle">A premium overview of fit, skill coverage, and opportunities to improve your resume.</p>
+                    </div>
+                    <div id="scoreBadge" class="score-badge">
+                        <span>Score</span>
+                        <strong id="resultScore">0/10</strong>
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+                    <article class="stat-box gauge-box">
+                        <span>Resume Strength</span>
+                        <div class="gauge-meter" id="matchGauge" aria-label="Resume strength gauge">
+                            <svg viewBox="0 0 180 120" class="gauge-svg" role="img" aria-hidden="true">
+                                <path
+                                    id="gaugeTrack"
+                                    class="gauge-track"
+                                    d="M 30 92 A 60 60 0 0 1 150 92"
+                                    pathLength="100"
+                                ></path>
+                                <path
+                                    id="gaugeGlow"
+                                    class="gauge-glow"
+                                    d="M 30 92 A 60 60 0 0 1 150 92"
+                                    pathLength="100"
+                                ></path>
+                                <path
+                                    id="gaugeProgress"
+                                    class="gauge-progress"
+                                    d="M 30 92 A 60 60 0 0 1 150 92"
+                                    pathLength="100"
+                                ></path>
+                                <g id="gaugeNeedle" class="gauge-needle">
+                                    <line x1="90" y1="92" x2="90" y2="40"></line>
+                                    <circle cx="90" cy="92" r="6"></circle>
+                                </g>
+                            </svg>
+                            <div class="gauge-readout">
+                                <strong id="resultMatch">0%</strong>
+                                <small>Match Percentage</small>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="stat-box">
+                        <span>Matched Skills</span>
+                        <strong id="resultMatchedCount">0</strong>
+                    </article>
+                    <article class="stat-box">
+                        <span>Detected Skills</span>
+                        <strong id="resultSkillsCount">0</strong>
+                    </article>
+                    <article class="stat-box">
+                        <span>Missing Skills</span>
+                        <strong id="resultMissingCount">0</strong>
+                    </article>
+                </div>
+
+                <div class="results-section">
+                    <div>
+                        <h3>Matched Skills</h3>
+                        <div id="matchedSkillsList" class="chip-list"></div>
+                    </div>
+                    <div>
+                        <h3>Skills</h3>
+                        <div id="skillsList" class="chip-list"></div>
+                    </div>
+                    <div>
+                        <h3>Missing Skills</h3>
+                        <div id="missingSkillsList" class="chip-list"></div>
+                    </div>
+                    <div>
+                        <h3>Required Skills</h3>
+                        <div id="requiredSkillsList" class="chip-list"></div>
+                    </div>
+                </div>
+
+                <div class="results-section suggestions-block">
+                    <div>
+                        <h3>Suggestions</h3>
+                        <ul id="suggestionsList" class="suggestion-list"></ul>
+                    </div>
+                </div>
+            </section>
+        </section>
+    </main>
+
+    <script src="{{ asset_url('js/app.js') }}"></script>
+</body>
+</html>
